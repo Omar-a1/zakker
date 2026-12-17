@@ -84,6 +84,7 @@
 }
 
 [data-theme="dark"] * {
+  scrollbar-width: thin;
   scrollbar-color: #253347 var(--bg-color);
 }
 
@@ -215,6 +216,7 @@ h4,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   cursor: pointer;
   position: relative;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -263,6 +265,7 @@ h4,
   display: none;
   flex-direction: column;
   justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
 }
@@ -686,6 +689,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   width: 64px;
   height: 64px;
   border-radius: var(--radius);
@@ -795,6 +799,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -859,6 +864,7 @@ h4,
   width: 90%;
   text-align: center;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .zekr-counter-btn:hover {
@@ -1080,6 +1086,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   padding: 1.25rem;
   animation: fadeIn 0.2s ease-out;
 }
@@ -1110,6 +1117,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   transition: all 0.2s;
 }
 
@@ -1125,6 +1133,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   margin: 0 auto 1.25rem;
 }
 
@@ -1238,6 +1247,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   font-size: 0.8rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -1302,6 +1312,7 @@ h4,
   display: flex;
   flex-direction: column;
   justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
   font-size: 1.5rem;
   font-weight: 700;
@@ -1348,6 +1359,7 @@ h4,
   justify-content: space-between;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
 }
 
@@ -1406,6 +1418,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   flex-wrap: wrap;
   gap: 0.65rem;
   padding: 0.4rem 0.2rem;
@@ -1474,6 +1487,7 @@ h4,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
@@ -1512,15 +1526,16 @@ h4,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
   background: var(--card-bg);
   border: 1.5px solid var(--border-color);
-  padding: 0.45rem 1.15rem;
+  padding: 0.45rem 1.10rem;
   border-radius: 999px;
   margin: 1.25rem auto 0;
   box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
-  width: 100dvw;
+  max-width: 100%;
 }
 
 .font-controls-label {
@@ -1705,6 +1720,7 @@ h4,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 5px;
   height: 32px;
   border-radius: 16px;
