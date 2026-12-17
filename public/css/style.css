@@ -1520,6 +1520,7 @@ h4,
   margin: 1.25rem auto 0;
   box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
+  width: 100dvw;
 }
 
 .font-controls-label {
