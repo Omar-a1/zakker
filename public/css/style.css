@@ -63,9 +63,11 @@
   background: var(--primary-color);
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 var(--bg-color);
+@supports (scrollbar-width: thin) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 var(--bg-color);
+  }
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-track {
@@ -294,8 +296,8 @@ h4,
   width: 100vw;
   height: 100vh;
   background: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   z-index: 100;
   opacity: 0;
   visibility: hidden;
@@ -853,7 +855,7 @@ h4,
   align-items: center;
   gap: 0.5rem;
   transition: all 0.2s ease;
-  user-select: none;
+  /* user-select: none; */
   width: 90%;
   text-align: center;
   justify-content: center;
@@ -1072,6 +1074,7 @@ h4,
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.65);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   z-index: 1000;
   display: flex;
@@ -1389,8 +1392,8 @@ h4,
   margin: 1rem 0 1.5rem;
   width: 100%;
   border-bottom: 1px solid var(--border-color);
-  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -1425,7 +1428,7 @@ h4,
   cursor: pointer;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
+  /* user-select: none; */
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1531,9 +1534,13 @@ h4,
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     padding: 0.5rem 0.25rem 0.75rem;
-    scrollbar-width: none;
+  }
+
+  @supports (scrollbar-width: none) {
+    .category-tabs-bar {
+      scrollbar-width: none;
+    }
   }
 
   .category-tabs-bar::-webkit-scrollbar {
@@ -1616,8 +1623,8 @@ h4,
 
 [data-theme="dark"] .reading-progress-bar {
   background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-top-color: rgba(255, 255, 255, 0.1);
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
 }
@@ -1706,7 +1713,7 @@ h4,
   font-size: 0.78rem;
   font-weight: 600;
   transition: all 0.2s ease;
-  user-select: none;
+  /* user-select: none; */
 }
 
 .progress-restore-btn {
