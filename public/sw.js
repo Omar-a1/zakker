@@ -9,8 +9,8 @@
  * 4. فحص وجدولة وإطلاق الإشعارات المحلية أوفلاين في التطبيق المثبت عبر IndexedDB و TimestampTrigger و PeriodicSync.
  */
 
-const STATIC_CACHE_NAME = 'zakker-static-v8';
-const DYNAMIC_CACHE_NAME = 'zakker-dynamic-v8';
+const STATIC_CACHE_NAME = 'zakker-static-v9';
+const DYNAMIC_CACHE_NAME = 'zakker-dynamic-v9';
 
 // الملفات والصفحات الأساسية التي يتم تخزينها مسبقاً فور تثبيت التطبيق للعمل أوفلاين 100%
 const PRECACHE_ASSETS = [

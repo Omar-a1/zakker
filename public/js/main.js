@@ -21,7 +21,7 @@ function initThemeToggle() {
     document.documentElement.setAttribute('data-theme', newTheme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', newTheme === 'dark' ? '#0d1413' : '#f6f7f4');
+      metaTheme.setAttribute('content', newTheme === 'dark' ? '#090d16' : '#f8fafc');
     }
     try {
       localStorage.setItem('zakker_theme', newTheme);
@@ -78,6 +78,66 @@ function initMobileMenu() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
       closeMenu();
+    }
+  });
+}
+
+// ----------------------------------------------------
+// 1.2 إعدادات الواجهة (موضع شريط التنقل: أعلى / أسفل)
+// ----------------------------------------------------
+function initSettingsModal() {
+  const settingsBtn = document.getElementById('settingsBtn');
+  const settingsModal = document.getElementById('settingsModal');
+  const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+  const segButtons = document.querySelectorAll('.settings-seg-btn[data-nav-pos]');
+
+  if (!settingsBtn || !settingsModal) return;
+
+  function applyNavPosition(pos) {
+    const safePos = pos === 'bottom' ? 'bottom' : 'top';
+    document.documentElement.setAttribute('data-nav-position', safePos);
+    segButtons.forEach((btn) => {
+      const isActive = btn.getAttribute('data-nav-pos') === safePos;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    try {
+      localStorage.setItem('zakker_nav_position', safePos);
+    } catch (e) {}
+  }
+
+  function openSettings() {
+    const currentPos = document.documentElement.getAttribute('data-nav-position') || 'top';
+    applyNavPosition(currentPos);
+    settingsModal.style.display = 'flex';
+    settingsModal.setAttribute('aria-hidden', 'false');
+    settingsBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSettings() {
+    settingsModal.style.display = 'none';
+    settingsModal.setAttribute('aria-hidden', 'true');
+    settingsBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  const initialPos = document.documentElement.getAttribute('data-nav-position') || 'top';
+  applyNavPosition(initialPos);
+
+  settingsBtn.addEventListener('click', openSettings);
+  if (settingsCloseBtn) {
+    settingsCloseBtn.addEventListener('click', closeSettings);
+  }
+  settingsModal.addEventListener('click', (e) => {
+    if (e.target === settingsModal) closeSettings();
+  });
+  segButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyNavPosition(btn.getAttribute('data-nav-pos'));
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && settingsModal.style.display === 'flex') {
+      closeSettings();
     }
   });
 }
@@ -1067,6 +1127,7 @@ function initPwaAndOfflineSupport() {
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initMobileMenu();
+  initSettingsModal();
   initNotifications();
   initAzkarCounters();
   initFontSizeControls();

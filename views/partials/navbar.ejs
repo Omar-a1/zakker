@@ -43,6 +43,14 @@
         </svg>
       </button>
 
+      <!-- Settings Button (Navbar Position & Preferences) -->
+      <button id="settingsBtn" class="btn-nav-icon" title="الإعدادات" aria-label="فتح الإعدادات" aria-expanded="false" aria-controls="settingsModal">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
       <!-- Hamburger Menu Toggle Button for Mobile -->
       <button id="burgerBtn" class="btn-nav-icon burger-btn" title="القائمة" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenuDrawer">
         <span class="burger-bar"></span>
@@ -53,7 +61,7 @@
   </div>
 </header>
 
-<!-- Mobile Drawer Backdrop & Menu (outside header to avoid backdrop-filter clipping) -->
+<!-- Mobile Drawer Backdrop & Menu (outside header to avoid stacking/clipping issues) -->
 <div id="mobileMenuBackdrop" class="mobile-menu-backdrop" aria-hidden="true"></div>
 <aside id="mobileMenuDrawer" class="mobile-menu-drawer" aria-hidden="true">
   <div class="mobile-drawer-header">
@@ -113,3 +121,29 @@
     </a>
   </nav>
 </aside>
+
+<!-- Settings Modal (Navbar Position Toggle) -->
+<div id="settingsModal" class="notify-modal-overlay" style="display: none;" aria-hidden="true" role="dialog" aria-labelledby="settingsModalTitle">
+  <div class="notify-modal-card settings-modal-card">
+    <button id="settingsCloseBtn" class="notify-modal-close" aria-label="إغلاق الإعدادات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <h3 id="settingsModalTitle" class="notify-modal-title">إعدادات الواجهة</h3>
+    <p class="notify-modal-desc">اختر موضع شريط التنقل بما يناسب استخدامك.</p>
+    <div class="settings-option-list">
+      <div class="settings-option-item">
+        <div class="settings-option-info">
+          <strong>شريط التنقل</strong>
+          <p>يمكنك وضعه بالأعلى أو بالأسفل مع فتح القائمة للأعلى بعرض الشاشة.</p>
+        </div>
+        <div class="settings-segmented" role="group" aria-label="موضع شريط التنقل">
+          <button type="button" class="settings-seg-btn" data-nav-pos="top">أعلى</button>
+          <button type="button" class="settings-seg-btn" data-nav-pos="bottom">أسفل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

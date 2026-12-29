@@ -25,9 +25,11 @@
       try {
         const savedTheme = localStorage.getItem('zakker_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', savedTheme);
+        const savedNavPos = localStorage.getItem('zakker_nav_position') || 'top';
+        document.documentElement.setAttribute('data-nav-position', savedNavPos);
         document.addEventListener('DOMContentLoaded', function() {
           const metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (metaTheme) metaTheme.setAttribute('content', savedTheme === 'dark' ? '#0d1413' : '#f6f7f4');
+          if (metaTheme) metaTheme.setAttribute('content', savedTheme === 'dark' ? '#090d16' : '#f8fafc');
         });
       } catch(e) {}
     })();
@@ -41,11 +43,11 @@
   <!-- Thmanyah Fonts -->
   <link rel="stylesheet" href="/css/thmanyah.css?v=3.4">
   <!-- Main Stylesheet with Cache-Buster -->
-  <link rel="stylesheet" href="/css/style.css?v=4.1">
+  <link rel="stylesheet" href="/css/style.css?v=4.2">
   
   <!-- PWA Manifest & Mobile Meta -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#f6f7f4">
+  <meta name="theme-color" content="#f8fafc">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ذكّر">
