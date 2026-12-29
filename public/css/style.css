@@ -1940,10 +1940,29 @@ body.has-progress-bar {
 .settings-option-item {
   background: var(--surface-subtle);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 0.95rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+}
+
+.settings-option-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.settings-action-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  width: 42px;
+  height: 42px;
+}
+
+.settings-action-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--primary-color);
 }
 
 .settings-option-info strong {
@@ -1999,6 +2018,7 @@ body.has-progress-bar {
   bottom: 0;
   left: 0;
   right: 0;
+  z-index: 120;
   border-bottom: none;
   border-top: 1px solid var(--border-color);
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
@@ -2034,20 +2054,69 @@ body.has-progress-bar {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   border-top: 1px solid var(--border-color);
   box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.16);
-  transform: translateY(105%);
+  transform: translateY(calc(100% + var(--header-height) + 40px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   padding: 1.15rem 1.15rem 1.35rem;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.28s ease;
 }
 
 [data-nav-position="bottom"] .mobile-menu-drawer.is-open {
   transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 [data-theme="dark"][data-nav-position="bottom"] .mobile-menu-drawer {
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
 }
 
+/* Responsive Navbar Sizing & Spacing across Phones */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 58px;
+  }
+
+  .navbar-content {
+    padding: 0.5rem 1rem;
+    min-height: var(--header-height);
+    gap: 0.5rem;
+  }
+
+  .logo a {
+    font-size: 1.55rem;
+  }
+
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .btn-nav-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+}
+
 @media (max-width: 600px) {
   [data-nav-position="bottom"] body.has-progress-bar {
     padding-bottom: calc(var(--header-height) + 64px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-content {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .logo a {
+    font-size: 1.4rem;
+  }
+
+  .btn-nav-icon {
+    width: 36px;
+    height: 36px;
   }
 }
