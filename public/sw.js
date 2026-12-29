@@ -9,8 +9,8 @@
  * 4. فحص وجدولة وإطلاق الإشعارات المحلية أوفلاين في التطبيق المثبت عبر IndexedDB و TimestampTrigger و PeriodicSync.
  */
 
-const STATIC_CACHE_NAME = 'zakker-static-v10';
-const DYNAMIC_CACHE_NAME = 'zakker-dynamic-v10';
+const STATIC_CACHE_NAME = 'zakker-static-v11';
+const DYNAMIC_CACHE_NAME = 'zakker-dynamic-v11';
 
 // الملفات والصفحات الأساسية التي يتم تخزينها مسبقاً فور تثبيت التطبيق للعمل أوفلاين 100%
 const PRECACHE_ASSETS = [
@@ -97,11 +97,38 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // أ. استراتيجية Cache First للملفات الثابتة والخطوط والصور
-  const isStaticAsset = (
+  // أ. استراتيجية Network First لملفات CSS و JS المحلية لضمان وصول التحديثات فوراً مع دعم Offline الكامل
+  const isLocalCodeAsset = (
     url.origin === location.origin && (
       url.pathname.startsWith('/css/') ||
-      url.pathname.startsWith('/js/') ||
+      url.pathname.startsWith('/js/')
+    )
+  );
+
+  if (isLocalCodeAsset) {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseClone = networkResponse.clone();
+            caches.open(STATIC_CACHE_NAME).then((cache) => {
+              cache.put(request, responseClone);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(request, { ignoreSearch: true }).then((cached) => {
+            return cached || caches.match(url.pathname, { ignoreSearch: true });
+          });
+        })
+    );
+    return;
+  }
+
+  // ب. استراتيجية Cache First للخطوط والصور والأيقونات والمانيفست
+  const isStaticAsset = (
+    url.origin === location.origin && (
       url.pathname.startsWith('/img/') ||
       url.pathname.endsWith('.png') ||
       url.pathname.endsWith('.svg') ||
@@ -128,7 +155,6 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         }).catch(() => {
-          // محاولة أخيرة بالمطابقة بدون المعاملات
           return caches.match(url.pathname, { ignoreSearch: true });
         });
       })

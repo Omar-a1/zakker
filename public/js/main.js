@@ -140,6 +140,25 @@ function initSettingsModal() {
       closeSettings();
     }
   });
+
+  // مواءمة الشريط السفلي مع أشرطة المتصفح الديناميكية (Chrome/Safari/Android)
+  function updateViewportBottomOffset() {
+    const vv = window.visualViewport;
+    if (!vv) {
+      document.documentElement.style.setProperty('--vv-bottom-offset', '0px');
+      return;
+    }
+    const bottomInset = Math.max(0, Math.round(window.innerHeight - (vv.offsetTop + vv.height)));
+    document.documentElement.style.setProperty('--vv-bottom-offset', `${bottomInset}px`);
+  }
+
+  updateViewportBottomOffset();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateViewportBottomOffset);
+    window.visualViewport.addEventListener('scroll', updateViewportBottomOffset);
+  }
+  window.addEventListener('resize', updateViewportBottomOffset);
+  window.addEventListener('orientationchange', updateViewportBottomOffset);
 }
 
 // ----------------------------------------------------
