@@ -6,11 +6,6 @@
   :root {
     --header-height: 64px;
   }
-  @media (max-width: 768px) {
-    :root {
-      --header-height: 104px;
-    }
-  }
 
   html {
     scroll-behavior: smooth;
@@ -18,34 +13,29 @@
   .daily-category-section {
     scroll-margin-top: calc(var(--header-height, 64px) + 70px) !important;
   }
-  @media (max-width: 768px) {
-    .daily-category-section {
-      scroll-margin-top: calc(var(--header-height, 104px) + 70px) !important;
-    }
-  }
 
   .azkar-nav-wrapper {
     position: sticky !important;
     top: var(--header-height, 64px) !important;
     z-index: 45 !important;
-    background: var(--bg-color, #f8fafc) !important;
+    background: rgba(246, 247, 244, 0.92) !important;
     padding: 0.6rem 0 !important;
     margin: 1rem 0 1.5rem !important;
     width: 100% !important;
-    border-bottom: 1.5px solid var(--border-color, #e2e8f0) !important;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+    border-bottom: 1px solid var(--border-subtle, rgba(26, 36, 33, 0.06)) !important;
+    box-shadow: 0 2px 10px rgba(15, 36, 33, 0.04) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
     transition: background-color 0.25s ease, border-color 0.25s ease !important;
   }
   [data-theme="dark"] .azkar-nav-wrapper {
-    background: rgba(9, 13, 22, 0.96) !important;
-    border-bottom: 1.5px solid rgba(31, 41, 61, 0.85) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    background: rgba(13, 20, 19, 0.92) !important;
+    border-bottom: 1px solid rgba(237, 242, 240, 0.06) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
   }
   @media (max-width: 768px) {
     .azkar-nav-wrapper {
-      top: var(--header-height, 104px) !important;
+      top: var(--header-height, 64px) !important;
       padding: 0.5rem 0 !important;
       margin: 0.5rem 0 1.25rem !important;
     }

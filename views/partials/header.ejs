@@ -19,12 +19,16 @@
   <meta property="og:description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : 'منصة ذكّر للتذكير وتنظيم المهام' %>">
   <meta property="og:image" content="/zakker logo-modified.png">
 
-  <!-- منع وميض الوضع الليلي عند تحميل الصفحة -->
+  <!-- منع وميض الوضع الليلي عند تحميل الصفحة ومزامنة شريط الهاتف -->
   <script>
     (function() {
       try {
         const savedTheme = localStorage.getItem('zakker_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', savedTheme);
+        document.addEventListener('DOMContentLoaded', function() {
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', savedTheme === 'dark' ? '#0d1413' : '#f6f7f4');
+        });
       } catch(e) {}
     })();
   </script>
@@ -37,11 +41,11 @@
   <!-- Thmanyah Fonts -->
   <link rel="stylesheet" href="/css/thmanyah.css?v=3.4">
   <!-- Main Stylesheet with Cache-Buster -->
-  <link rel="stylesheet" href="/css/style.css?v=3.4">
+  <link rel="stylesheet" href="/css/style.css?v=4.0">
   
   <!-- PWA Manifest & Mobile Meta -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#f6f7f4">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ذكّر">

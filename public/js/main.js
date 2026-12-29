@@ -19,6 +19,10 @@ function initThemeToggle() {
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     
     document.documentElement.setAttribute('data-theme', newTheme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', newTheme === 'dark' ? '#0d1413' : '#f6f7f4');
+    }
     try {
       localStorage.setItem('zakker_theme', newTheme);
     } catch (e) {}
