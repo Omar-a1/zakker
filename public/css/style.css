@@ -1159,104 +1159,102 @@ h4,
 .notify-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.65);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgba(13, 20, 19, 0.72);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
   padding: 1.25rem;
-  animation: fadeIn 0.2s ease-out;
+  animation: fadeIn 0.18s ease-out;
 }
 
 .notify-modal-card {
   background: var(--card-bg);
   width: 100%;
-  max-width: 480px;
-  border-radius: 16px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-  padding: 2rem 1.75rem;
+  max-width: 440px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1.85rem 1.5rem 1.5rem;
   position: relative;
   text-align: center;
-  animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid var(--border-color);
+  animation: modalScale 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  border: none;
 }
 
 .notify-modal-close {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background: transparent;
+  background: var(--surface-subtle);
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0.25rem;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  transition: all 0.2s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .notify-modal-close:hover {
-  background: var(--bg-color);
+  background: var(--border-color);
   color: var(--text-main);
 }
 
 .notify-modal-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 1rem;
 }
 
 .notify-modal-icon.pulse-soft {
-  background: #f0fdf4;
-  border: 2px solid #bbf7d0;
+  background: var(--success-bg);
+  border: none;
 }
 
 [data-theme="dark"] .notify-modal-icon.pulse-soft {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(45, 154, 107, 0.16);
+  border: none;
 }
 
 .notify-modal-icon.warning-badge {
-  background: #fef2f2;
-  border: 2px solid #fecaca;
+  background: rgba(220, 38, 38, 0.08);
+  border: none;
 }
 
 [data-theme="dark"] .notify-modal-icon.warning-badge {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(248, 113, 113, 0.14);
+  border: none;
 }
 
 .notify-modal-title {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .notify-modal-desc {
   color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
 }
 
 .notify-modal-features {
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  border: none;
   border-radius: var(--radius);
   padding: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   text-align: right;
   display: flex;
   flex-direction: column;
@@ -1270,41 +1268,41 @@ h4,
 }
 
 .feature-badge {
-  background: #e0f2fe;
-  color: #0284c7;
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
+  background: rgba(15, 92, 86, 0.1);
+  color: var(--primary-color);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 [data-theme="dark"] .feature-badge {
-  background: rgba(2, 132, 199, 0.2);
-  color: #38bdf8;
+  background: rgba(47, 168, 155, 0.18);
+  color: var(--primary-light);
 }
 
 .feature-info strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   color: var(--text-main);
   margin-bottom: 0.15rem;
 }
 
 .feature-info p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .notify-steps-guide {
   text-align: right;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  border: none;
   border-radius: var(--radius);
   padding: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .notify-step {
@@ -1327,7 +1325,6 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
   font-size: 0.8rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -1336,22 +1333,23 @@ h4,
 
 .step-text strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   color: var(--text-main);
   margin-bottom: 0.15rem;
 }
 
 .step-text p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .notify-modal-actions {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
 }
 
 .btn-modal-primary {
@@ -1359,32 +1357,39 @@ h4,
   background: var(--primary-color);
   color: #fff;
   border: none;
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius);
+  padding: 0.78rem 1.15rem;
+  border-radius: var(--radius-sm);
   font-family: inherit;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.2s ease, transform 0.12s ease;
 }
 
 .btn-modal-primary:hover {
   background: var(--primary-dark);
 }
 
+.btn-modal-primary:active,
+.btn-modal-secondary:active {
+  transform: scale(0.97);
+}
+
 .btn-modal-secondary {
-  background: var(--bg-color);
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  color: var(--text-main);
+  border: none;
+  padding: 0.78rem 1.15rem;
+  border-radius: var(--radius-sm);
   font-family: inherit;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s ease, transform 0.12s ease;
 }
 
 .btn-modal-secondary:hover {
-  background: var(--card-bg);
+  background: var(--border-color);
   color: var(--text-main);
 }
 
